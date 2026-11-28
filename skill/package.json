@@ -1,17 +1,29 @@
 {
   "name": "offerguard-ai-skill",
   "version": "1.0.0",
-  "description": "OfferGuard AI — Headless CLI scanner for employment phishing and job-offer scam detection",
-  "private": true,
+  "description": "OfferGuard AI — Commercial AI Agent Skill for employment offer & recruiter fraud verification",
+  "author": "OfferGuard AI",
+  "license": "MIT",
   "type": "commonjs",
+  "main": "scripts/scanOffer.js",
+  "bin": {
+    "scan-offer": "scripts/scanOffer.js"
+  },
   "scripts": {
     "scan": "node scripts/scanOffer.js",
-    "test:scam": "echo '{\"offerText\":\"Pay ₹12,000 for laptop deposit. Offer expires in 24 hours. Contact WhatsApp +919876543210. Send via UPI.\",\"senderEmail\":\"hr.google@gmail.com\",\"companyName\":\"Google\",\"roleTitle\":\"Software Engineer\"}' | node scripts/scanOffer.js --stdin",
-    "test:legit": "echo '{\"offerText\":\"We are pleased to extend an offer for the position of Software Engineer at Acme Corp. Your annual compensation will be $95,000 with standard benefits including health insurance, 401k matching, and 15 days PTO. Please review the attached formal offer letter and return it signed within two weeks.\",\"senderEmail\":\"recruiting@acmecorp.com\",\"companyName\":\"Acme Corp\",\"roleTitle\":\"Software Engineer\"}' | node scripts/scanOffer.js --stdin"
+    "test:scam": "node scripts/scanOffer.js --text \"Congratulations! You have been selected for Software Engineer at TechCorp. We will mail you a check of $3,500 to purchase your MacBook Pro from our certified vendor. Deposit the check and send payment via Zelle within 24 hours to secure your spot.\"",
+    "test:legit": "node scripts/scanOffer.js --text \"Dear Alex, We are pleased to extend an offer for the position of Senior Software Engineer at Stripe. Your annual salary will be $165,000 with full health benefits and standard equity vesting. Please review the attached contract and return it signed within two weeks.\""
   },
-  "optionalDependencies": {
-    "@google/genai": "^1.0.0"
-  },
+  "keywords": [
+    "agensi",
+    "mcp",
+    "security",
+    "cybersecurity",
+    "job-scam",
+    "phishing-detection",
+    "recruitment",
+    "offer-verification"
+  ],
   "engines": {
     "node": ">=18.0.0"
   }
